@@ -20,8 +20,7 @@ jobs:
         with:
           node-version: 22
       - name: Run the tests
-        run: node --test
-        
+        run: node --test    
   deploy:
     needs: test
     runs-on: ubuntu-latest
