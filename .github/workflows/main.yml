@@ -1,18 +1,21 @@
 name: Build WF
 on: 
-  push:
-    branches:
-      - main
+ #push:
+ #   branches:
+ #   - main
+
   pull_request:
-    branches:
-      - main  
+    branches: 
+      - main
 
 jobs:
   Builds:
     runs-on: ubuntu-latest
     steps:
       - name: Code checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: Maven Build
         run: mvn install
@@ -22,7 +25,9 @@ jobs:
     needs: Builds
     steps:
       - name: Code checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: Run tests on main branch
         run: mvn test
